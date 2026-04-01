@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;500&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #050505;
+    color: #d4d4d4;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 750px;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.9);
+    padding: 50px;
+    border: 1px solid #1a1a1a;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 10;
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, transparent, #c9a55c, transparent);
+}
+
+.letter-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    white-space: pre-wrap;
+    text-align: justify;
+    line-height: 1.8;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.1rem;
+    background-color: #c9a55c;
+    margin-left: 5px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.footer {
+    margin-top: 40px;
+    text-align: right;
+    opacity: 0;
+    transition: opacity 2s ease-in;
+    font-family: 'Playfair Display', serif;
+}
+
+.footer span {
+    display: block;
+    color: #c9a55c;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+/* Estilo de las imágenes de fondo */
+.memory-image {
+    position: fixed;
+    width: 350px;
+    opacity: 0;
+    filter: grayscale(100%) contrast(1.2) blur(2px);
+    transition: opacity 2s ease, transform 3s ease;
+    z-index: 1;
+}
+
+.memory-image.show {
+    opacity: 0.12; /* Muy sutil para no tapar el texto */
+    transform: scale(1.1);
+}
+
+/* Posiciones aleatorias para las fotos */
+#memory1 { top: 5%; left: 5%; transform: rotate(-10deg); }
+#memory2 { top: 10%; right: 5%; transform: rotate(8deg); }
+#memory3 { bottom: 10%; left: 10%; transform: rotate(-5deg); }
+#memory4 { bottom: 15%; right: 10%; transform: rotate(12deg); }
+#memory5 { top: 40%; left: 50%; transform: translate(-50%, -50%); width: 450px; }
